@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Absensi TKA Miftahul-huda</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka for school titles, Nunito for all other text -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0B7A35',
+                            lightgreen: '#E3F3E6',
+                            softteal: '#F0F9FF',
+                            pastelpink: '#FFF1F2',
+                            pastelyellow: '#FFFBEB',
+                            pastelpurple: '#F3E8FF',
+                            bg: '#F1F8F2',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Nunito', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f1f8f2;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Nunito', sans-serif;
+        }
+        #headerTitle, #loginScreen h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+        }
+        .status-btn-active {
+            ring-2: 2px;
+            transform: scale(1.02);
+            font-weight: bold;
+        }
+        .attendance-row-incomplete {
+            outline: 2px solid #b45309;
+            outline-offset: -2px;
+            border-radius: 12px;
+        }
+        #tabNavigation .floating-nav-button {
+            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f8f2 100%);
+            color: #1e293b;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        #tabNavigation .floating-nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 18px rgba(15, 23, 42, 0.17);
+        }
+        #tabNavigation .floating-nav-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+        #tabNavigation .floating-nav-button.is-active {
+            border-color: #0b7a35;
+            background: #0b7a35;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(9, 97, 41, 0.25);
+        }
+        #tabNavigation .floating-nav-button.is-active:hover {
+            background: #096129;
+            box-shadow: 0 9px 18px rgba(9, 97, 41, 0.32);
+        }
+        #tabNavigation .floating-nav-button.is-active:active {
+            background: #096129;
+        }
+        #tabNavigation .floating-nav-logout {
+            border-color: #fecdd3;
+            background: #ffe4e6;
+            color: #be123c;
+            box-shadow: 0 6px 14px rgba(225, 29, 72, 0.12);
+        }
+        #tabNavigation .floating-nav-logout:hover {
+            box-shadow: 0 9px 18px rgba(225, 29, 72, 0.2);
+        }
+        #tab-dashboard .attendance-controls {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        #tab-dashboard .attendance-controls > .attendance-control-class,
+        #tab-dashboard .attendance-controls > .attendance-control-date {
+            position: relative;
+            display: flex;
+            width: auto;
+            flex: 0 0 auto;
+            justify-content: center;
+        }
+        #tab-dashboard .attendance-controls-separator {
+            display: block;
+            width: 1px;
+            height: 28px;
+            flex: 0 0 auto;
+            background: #e2e8f0;
+        }
+        #tab-dashboard .attendance-controls > .attendance-control-date input {
+            width: 11rem;
+            flex: none;
+        }
+        #tab-dashboard .attendance-control-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 0 0 auto;
+        }
+        #tab-dashboard .student-management-trigger {
+            height: 44px;
+            width: auto;
+            white-space: nowrap;
+        }
+        #tab-dashboard .student-management-control {
+            position: relative;
+            flex: 0 0 auto;
+        }
+        #tab-dashboard .student-management-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            z-index: 50;
+            width: 14rem;
+        }
+        @media (max-width: 899.98px) {
+            #tab-dashboard .attendance-controls {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            #tab-dashboard .attendance-controls > .attendance-control-class,
+            #tab-dashboard .attendance-controls > .attendance-control-date {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            #tab-dashboard .attendance-controls-separator {
+                display: none;
+            }
+            #tab-dashboard .attendance-control-actions {
+                width: 100%;
+            }
+            #tab-dashboard .student-management-control {
+                width: 100%;
+                flex: 1 1 auto;
+            }
+            #tab-dashboard .student-management-trigger {
+                width: 100%;
+                height: 48px;
+            }
+            #tab-dashboard .student-management-dropdown {
+                top: auto;
+                bottom: calc(100% + 8px);
+                width: 100%;
+                max-height: calc(100vh - 140px);
+                max-height: calc(100dvh - 140px);
+                overflow-y: auto;
+            }
+            #tab-dashboard .attendance-controls > .attendance-control-date input {
+                width: auto;
+                flex: 1;
+            }
+        }
+        @media (max-width: 639.98px) {
+            #headerContainer {
+                padding: 12px 16px;
+            }
+            #headerContent {
+                height: auto;
+                min-height: 44px;
+                gap: 10px;
+            }
+            #headerBrand {
+                min-width: 0;
+                flex: 1 1 auto;
+                gap: 10px;
+            }
+            #headerBrand img {
+                height: 44px;
+                width: auto;
+            }
+            #headerBrand > div {
+                min-width: 0;
+                text-align: left;
+            }
+            #headerTitle {
+                font-size: 18px;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            #loginScreen h2 {
+                white-space: nowrap;
+            }
+            #headerSubtitle {
+                font-size: 12px;
+                line-height: 1.4;
+                margin-top: 4px;
+            }
+            #teacherInitial {
+                width: 40px;
+                height: 40px;
+                flex: 0 0 40px;
+            }
+            #studentListHeader {
+                align-items: center;
+                justify-content: center;
+                padding-top: 16px;
+                padding-bottom: 16px;
+                text-align: center;
+            }
+            #studentListHeader h2 {
+                width: 100%;
+            }
+            #tabNavigationShell {
+                background: transparent;
+            }
+            #tabNavigationContainer {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+            #tabNavigation {
+                position: fixed;
+                z-index: 35;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                display: grid;
+                width: 100%;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+                padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+                border-top: 1px solid #e2e8f0;
+                background: #ffffff;
+                box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+            }
+            #tabNavigation > button {
+                width: 100%;
+                min-width: 0;
+                flex-direction: column;
+                gap: 4px;
+                padding: 8px 4px;
+                font-size: 10px;
+                white-space: nowrap;
+            }
+            #mainContent {
+                padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+            }
+            header {
+                padding-top: env(safe-area-inset-top, 0px);
+            }
+            #tab-dashboard .attendance-controls {
+                gap: 12px;
+                padding: 16px;
+            }
+            #tab-dashboard .attendance-control-label {
+                width: 64px;
+                flex: 0 0 64px;
+            }
+            #tab-dashboard .attendance-class-options {
+                display: flex;
+                flex: 1;
+                gap: 8px;
+            }
+            #tab-dashboard .attendance-class-options > .class-pill {
+                width: auto;
+                min-width: 0;
+                flex: 1 1 0%;
+            }
+            #tab-dashboard .attendance-controls > .attendance-control-date input {
+                width: auto;
+                min-width: 0;
+                flex: 1;
+            }
+            #incompleteAttendanceModal {
+                padding: 12px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+            }
+            #incompleteAttendancePanel {
+                max-height: calc(100vh - 112px - env(safe-area-inset-bottom, 0px));
+                max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
+            }
+            #incompleteAttendanceNames {
+                max-height: 35vh;
+            }
+        }
+        .bg-slate-50,
+        .bg-slate-100,
+        .bg-slate-50\/50,
+        .hover\:bg-slate-50:hover,
+        .hover\:bg-slate-100:hover,
+        .hover\:bg-slate-50\/80:hover {
+            background-color: #f1f8f2 !important;
+        }
+        .bg-emerald-50 { background-color: #ecfdf5 !important; }
+        .bg-emerald-100 { background-color: #e3f3e6 !important; }
+        .bg-emerald-600 { background-color: #0b7a35 !important; }
+        .bg-emerald-600:active { background-color: #096129 !important; }
+        .shadow-emerald-600\/20 { --tw-shadow-color: rgb(11 122 53 / 0.2) !important; }
+        .hover\:bg-emerald-50:hover,
+        .hover\:bg-emerald-200:hover { background-color: #e3f3e6 !important; }
+        .hover\:bg-emerald-700:hover { background-color: #096129 !important; }
+        .bg-emerald-600:hover { background-color: #096129 !important; }
+        .bg-amber-50,
+        .bg-amber-100 { background-color: #fffbeb !important; }
+        .bg-sky-50,
+        .bg-sky-100 { background-color: #f0f9ff !important; }
+        .bg-rose-50,
+        .bg-rose-100,
+        .hover\:bg-rose-100:hover { background-color: #fff1f2 !important; }
+        .text-slate-600,
+        .text-slate-700,
+        .text-slate-800 { color: #1e293b !important; }
+        .text-emerald-400,
+        .text-emerald-600,
+        .text-emerald-700,
+        .text-emerald-800 { color: #0b7a35 !important; }
+        .text-amber-600,
+        .text-amber-700 { color: #b45309 !important; }
+        .text-sky-600,
+        .text-sky-700 { color: #0369a1 !important; }
+        .text-rose-600,
+        .text-rose-700 { color: #be123c !important; }
+        .hover\:text-emerald-700:hover { color: #096129 !important; }
+        .focus\:ring-emerald-400:focus,
+        .focus\:ring-emerald-500:focus { --tw-ring-color: #0b7a35 !important; }
+        .focus\:border-emerald-400:focus { border-color: #0b7a35 !important; }
+        .student-avatar { background-color: #e3f3e6; color: #0b7a35; }
+        .status-hadir,
+        .history-status-hadir { background-color: #ecfdf5; color: #0b7a35; }
+        .status-sakit,
+        .history-status-sakit { background-color: #fffbeb; color: #b45309; }
+        .status-izin,
+        .history-status-izin { background-color: #f0f9ff; color: #0369a1; }
+        .status-alpa,
+        .history-status-alpa { background-color: #fff1f2; color: #be123c; }
+        .status-hadir.is-selected { background-color: #0b7a35; color: #ffffff; }
+        .status-hadir:hover,
+        .status-hadir:active { background-color: #096129; color: #ffffff; }
+        .status-sakit.is-selected { background-color: #b45309; color: #ffffff; }
+        .status-izin.is-selected { background-color: #0369a1; color: #ffffff; }
+        .status-alpa.is-selected { background-color: #be123c; color: #ffffff; }
+        #studentListHeader { background-color: #e3f3e6 !important; }
+        h1, h2, h3 { color: #0b7a35 !important; }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen flex flex-col justify-between">
+
+    <!-- ================= LOGIN GURU ================= -->
+    <div id="loginScreen" class="fixed inset-0 z-40 bg-[#f1f8f2] overflow-y-auto flex p-4">
+        <form onsubmit="login(event)" class="m-auto w-full max-w-sm bg-white rounded-2xl border border-emerald-100 shadow-lg p-6 space-y-4">
+            <div class="text-center">
+                <img src="logo tka.png" alt="Logo TKA Miftahul-huda" class="w-24 h-24 object-contain mx-auto mb-3">
+                <h2 class="text-2xl font-bold text-emerald-800">TKA Miftahul-huda</h2>
+                <p class="text-sm text-slate-500">Masuk untuk mengisi absensi kelas Anda</p>
+            </div>
+            <input id="loginUser" type="text" autocomplete="username" aria-label="Username" placeholder="Username" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <div class="relative">
+                <input id="loginPin" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 pr-12 font-medium placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan password" title="Tampilkan password" class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-emerald-700">
+                    <i id="showPasswordIcon" data-lucide="eye" class="w-5 h-5 hidden"></i>
+                    <i id="hidePasswordIcon" data-lucide="eye-off" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="loginError" role="alert" class="text-sm font-semibold text-rose-600 hidden">Username dan Password wajib diisi.</p>
+            <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl">Masuk</button>
+        </form>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div id="headerContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="headerContent" class="flex items-center justify-between h-20">
+                
+                <!-- Logo & School Name -->
+                <div id="headerBrand" class="flex items-center gap-3">
+                    <img src="logo tka.png" alt="Logo TKA Miftahul-huda" class="h-10 w-auto sm:h-12 object-contain bg-white flex-shrink-0">
+                    <div>
+                        <h1 id="headerTitle" class="text-xl sm:text-2xl font-bold text-emerald-800 tracking-wide">TKA Miftahul-huda</h1>
+                        <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-500 font-medium">Sistem Absensi Kehadiran Siswa</p>
+                    </div>
+                </div>
+
+                <!-- Profile / User badge -->
+                <div class="flex items-center gap-[10px]">
+                    <div class="text-right hidden sm:block">
+                        <p id="teacherName" class="text-sm font-bold text-slate-700"></p>
+                    </div>
+                    <div id="teacherInitial" class="w-10 h-10 rounded-full bg-[#e3f3e6] flex items-center justify-center text-[#0b7a35] font-bold">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <div id="tabNavigationShell" class="bg-[#f1f8f2]">
+        <div id="tabNavigationContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <nav id="tabNavigation" style="display: none" class="grid grid-cols-2 gap-3 bg-transparent pb-3 sm:flex sm:flex-nowrap sm:items-center">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="floating-nav-button is-active flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold transition-all sm:w-auto sm:flex-1 sm:flex-row sm:gap-2 sm:px-2 sm:py-2.5 sm:text-[11px] md:text-xs lg:text-sm whitespace-nowrap">
+                    <i data-lucide="check-square" class="w-5 h-5 sm:w-4 sm:h-4"></i>
+                    <span class="sm:hidden">Absensi</span>
+                    <span class="hidden sm:inline">Absensi Hari Ini</span>
+                </button>
+                <button onclick="switchTab('laporan')" id="nav-laporan" class="floating-nav-button flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold transition-all sm:w-auto sm:flex-1 sm:flex-row sm:gap-2 sm:px-2 sm:py-2.5 sm:text-[11px] md:text-xs lg:text-sm whitespace-nowrap">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 sm:w-4 sm:h-4"></i>
+                    <span class="sm:hidden">Laporan</span>
+                    <span class="hidden sm:inline">Laporan & Rekap</span>
+                </button>
+                <button onclick="switchTab('riwayat')" id="nav-riwayat" class="floating-nav-button flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold transition-all sm:w-auto sm:flex-1 sm:flex-row sm:gap-2 sm:px-2 sm:py-2.5 sm:text-[11px] md:text-xs lg:text-sm whitespace-nowrap">
+                    <i data-lucide="history" class="w-5 h-5 sm:w-4 sm:h-4"></i>
+                    <span class="sm:hidden">Riwayat</span>
+                    <span class="hidden sm:inline">Pencarian & Riwayat</span>
+                </button>
+                <button onclick="logout()" id="nav-logout" class="floating-nav-button floating-nav-logout flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold transition-all sm:w-auto sm:flex-none sm:flex-row sm:gap-2 sm:px-3 sm:py-2.5 sm:text-[11px] md:text-xs lg:text-sm whitespace-nowrap">
+                    <i data-lucide="log-out" class="w-5 h-5 sm:w-4 sm:h-4"></i>
+                    <span>Keluar</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- ================= TAB 1: DASHBOARD ABSENSI ================= -->
+        <section id="tab-dashboard" class="space-y-6">
+            
+            <!-- Controls Header: Date Picker, Class Select, Quick Action -->
+            <div class="attendance-controls w-full rounded-2xl border border-slate-200/80 bg-white px-6 py-4 shadow-sm">
+                <div class="attendance-control-class flex items-center gap-3">
+                    <span class="attendance-control-label text-sm font-bold text-slate-600">Kelas</span>
+                    <div class="attendance-class-options flex items-center gap-2">
+                        <button type="button" onclick="selectAttendanceClass('A1')" data-class="A1" aria-pressed="true" class="class-pill h-11 w-14 rounded-full bg-emerald-600 text-sm font-bold text-white transition-colors">A</button>
+                        <button type="button" onclick="selectAttendanceClass('A2')" data-class="A2" aria-pressed="false" class="class-pill h-11 w-14 rounded-full bg-slate-100 text-sm font-bold text-slate-700 transition-colors">B</button>
+                        <button type="button" onclick="selectAttendanceClass('B1')" data-class="B1" aria-pressed="false" class="class-pill h-11 w-14 rounded-full bg-slate-100 text-sm font-bold text-slate-700 transition-colors">C</button>
+                    </div>
+                    <select id="classSelect" class="hidden" aria-hidden="true" tabindex="-1">
+                        <option value="A1">A</option>
+                        <option value="A2">B</option>
+                        <option value="B1">C</option>
+                    </select>
+                </div>
+
+                <div aria-hidden="true" class="attendance-controls-separator"></div>
+
+                <div class="attendance-control-date flex w-full items-center gap-3 lg:w-auto">
+                    <label for="dateInput" class="attendance-control-label text-sm font-bold text-slate-600">Tanggal</label>
+                    <input type="date" id="dateInput" onchange="changeAttendanceSelection()" class="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-slate-50 px-4 text-sm font-bold text-slate-800 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 lg:w-44 lg:flex-none">
+                </div>
+
+                <div aria-hidden="true" class="attendance-controls-separator"></div>
+
+                <div class="attendance-control-actions">
+                    <div id="studentManagementControl" class="student-management-control">
+                        <button id="studentManagementTrigger" type="button" onclick="toggleStudentManagementMenu()" aria-haspopup="menu" aria-expanded="false" aria-controls="studentManagementMenu" class="student-management-trigger flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-5 text-sm font-bold text-white transition hover:bg-emerald-700">
+                            <span>Kelola Siswa</span>
+                            <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4"></i>
+                        </button>
+                        <div id="studentManagementMenu" role="menu" aria-labelledby="studentManagementTrigger" class="student-management-dropdown hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+                            <button type="button" role="menuitem" onclick="runStudentManagementAction('add')" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                <i data-lucide="plus" aria-hidden="true" class="w-4 h-4 text-emerald-700"></i>
+                                <span>Tambah Siswa Baru</span>
+                            </button>
+                            <button type="button" role="menuitem" onclick="runStudentManagementAction('edit')" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                <i data-lucide="pencil" aria-hidden="true" class="w-4 h-4 text-emerald-700"></i>
+                                <span>Edit Data Siswa</span>
+                            </button>
+                            <button type="button" role="menuitem" onclick="runStudentManagementAction('inactive')" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                                <i data-lucide="user-x" aria-hidden="true" class="w-4 h-4 text-emerald-700"></i>
+                                <span>Siswa Nonaktif</span>
+                            </button>
+                            <div role="separator" class="my-1 border-t border-slate-200"></div>
+                            <button type="button" role="menuitem" onclick="runStudentManagementAction('delete')" class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-rose-700 transition hover:bg-rose-50">
+                                <i data-lucide="trash-2" aria-hidden="true" class="w-4 h-4 text-rose-700"></i>
+                                <span>Hapus Siswa</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar (Cards) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+                    <p class="text-xs font-semibold text-slate-500">Total Siswa</p>
+                    <p id="stat-total" class="text-2xl font-bold text-slate-800 font-display mt-1">0</p>
+                </div>
+                <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                    <p class="text-xs font-bold text-[#0b7a35]">Hadir</p>
+                    <p id="stat-hadir" class="text-2xl font-bold text-emerald-600 font-display mt-1">0</p>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 shadow-sm text-center">
+                    <p class="text-xs font-bold text-amber-700">Sakit</p>
+                    <p id="stat-sakit" class="text-2xl font-bold text-amber-600 font-display mt-1">0</p>
+                </div>
+                <div class="bg-sky-50 p-4 rounded-2xl border border-sky-100 shadow-sm text-center">
+                    <p class="text-xs font-bold text-sky-700">Izin</p>
+                    <p id="stat-izin" class="text-2xl font-bold text-sky-600 font-display mt-1">0</p>
+                </div>
+                <div class="bg-rose-50 p-4 rounded-2xl border border-rose-100 shadow-sm text-center">
+                    <p class="text-xs font-bold text-rose-700">Tanpa Ket.</p>
+                    <p id="stat-alpa" class="text-2xl font-bold text-rose-600 font-display mt-1">0</p>
+                </div>
+                <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs font-bold text-slate-600">Belum Absen</p>
+                    <p id="stat-unmarked" class="text-2xl font-bold text-slate-500 font-display mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Student List Cards / Table -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div id="studentListHeader" class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50 flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center">
+                    <h2 class="text-lg font-bold text-slate-800">
+                        Daftar Presensi Siswa
+                    </h2>
+                </div>
+
+                <!-- Interactive Student Cards Container -->
+                <div id="studentListContainer" class="divide-y divide-slate-100">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+                <div class="p-4 border-t border-slate-100 flex justify-end">
+                    <button onclick="saveAttendance()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold px-5 py-3 rounded-xl transition shadow-lg shadow-emerald-600/20 text-sm">
+                        Simpan Absensi
+                    </button>
+                </div>
+            </div>
+
+            <div id="addStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+                <form id="studentForm" onsubmit="saveStudentForm(event)" class="w-full max-w-md space-y-4 rounded-2xl border border-emerald-100 bg-white p-6 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <h2 id="studentFormTitle" class="text-xl font-bold text-emerald-800">Tambah Siswa Baru</h2>
+                        <button type="button" onclick="closeAddStudentForm()" aria-label="Tutup form" class="rounded-full px-3 py-1 text-xl font-bold text-slate-500 hover:bg-slate-100">&times;</button>
+                    </div>
+                    <div id="editStudentPicker" class="hidden">
+                        <label for="studentToEdit" class="mb-1 block text-sm font-bold text-slate-600">Pilih siswa</label>
+                        <select id="studentToEdit" onchange="loadStudentForEdit()" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    </div>
+                    <div id="studentFormFields" class="hidden space-y-4">
+                        <div>
+                            <label for="newStudentName" class="mb-1 block text-sm font-bold text-slate-600">Nama</label>
+                            <input id="newStudentName" type="text" required class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="newStudentNumber" class="mb-1 block text-sm font-bold text-slate-600">Nomor Induk</label>
+                            <input id="newStudentNumber" type="text" required class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="newStudentGender" class="mb-1 block text-sm font-bold text-slate-600">Jenis Kelamin</label>
+                            <select id="newStudentGender" required class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">Pilih jenis kelamin</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="newStudentClass" class="mb-1 block text-sm font-bold text-slate-600">Kelas</label>
+                            <select id="newStudentClass" required class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="A1">Kelas A</option>
+                                <option value="A2">Kelas B</option>
+                                <option value="B1">Kelas C</option>
+                            </select>
+                        </div>
+                        <p id="addStudentError" role="alert" class="hidden text-sm font-semibold text-rose-600"></p>
+                        <button id="studentFormSubmitButton" type="submit" class="w-full rounded-xl bg-emerald-600 py-3 font-bold text-white transition hover:bg-emerald-700">Simpan Siswa</button>
+                    </div>
+                </form>
+            </div>
+            <div id="inactiveStudentsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4">
+                <div class="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl border border-emerald-100 bg-white p-6 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xl font-bold text-emerald-800">Siswa Nonaktif</h2>
+                        <button type="button" onclick="closeInactiveStudentsModal()" aria-label="Tutup jendela" class="rounded-full px-3 py-1 text-xl font-bold text-slate-500 hover:bg-slate-100">&times;</button>
+                    </div>
+                    <div>
+                        <label for="studentToDeactivate" class="mb-1 block text-sm font-bold text-slate-600">Pilih siswa aktif</label>
+                        <select id="studentToDeactivate" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+                    </div>
+                    <div>
+                        <label for="studentExitDate" class="mb-1 block text-sm font-bold text-slate-600">Tanggal keluar</label>
+                        <input id="studentExitDate" type="date" required class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div class="flex justify-end">
+                        <button id="deactivateStudentButton" type="button" onclick="confirmStudentDeactivation()" class="rounded-xl bg-rose-600 px-4 py-2 font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">Nonaktifkan</button>
+                    </div>
+                    <div class="border-t border-slate-200 pt-4">
+                        <h3 class="mb-2 font-bold text-slate-700">Daftar Siswa Nonaktif</h3>
+                        <div id="inactiveStudentsList" class="divide-y divide-slate-100"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="deleteStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="deleteStudentTitle">
+                <div class="max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl border border-rose-100 bg-white p-6 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <h2 id="deleteStudentTitle" class="text-xl font-bold text-slate-800">Hapus Siswa</h2>
+                        <button type="button" onclick="closeDeleteStudentModal()" aria-label="Tutup jendela" class="rounded-full px-3 py-1 text-xl font-bold text-slate-500 hover:bg-slate-100">&times;</button>
+                    </div>
+                    <div>
+                        <label for="studentToDelete" class="mb-1 block text-sm font-bold text-slate-600">Pilih siswa</label>
+                        <select id="studentToDelete" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+                        <p id="deleteStudentEmpty" class="hidden mt-2 text-sm text-slate-500">Belum ada data siswa untuk dihapus.</p>
+                    </div>
+                    <p class="text-xs font-medium text-rose-700">Penghapusan juga menghapus seluruh absensi dan riwayat siswa tersebut.</p>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="closeDeleteStudentModal()" class="rounded-xl border border-slate-300 bg-white px-4 py-2 font-bold text-slate-700 transition hover:bg-slate-50">Batal</button>
+                        <button id="deleteStudentButton" type="button" onclick="confirmStudentDeletion()" class="rounded-xl bg-rose-600 px-4 py-2 font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">Hapus Siswa</button>
+                    </div>
+                </div>
+            </div>
+            <div id="incompleteAttendanceModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="incompleteAttendanceTitle">
+                <div id="incompleteAttendancePanel" class="flex max-h-[85vh] w-full max-w-md flex-col rounded-2xl border border-amber-200 bg-white p-5 shadow-xl sm:p-6">
+                    <h2 id="incompleteAttendanceTitle" class="text-xl font-bold text-slate-800"></h2>
+                    <div id="incompleteAttendanceNames" class="my-4 min-h-0 overflow-y-auto rounded-xl bg-amber-50 p-4">
+                        <ul id="incompleteAttendanceList" class="space-y-2 text-sm font-medium text-slate-700"></ul>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <button id="completeMissingAttendanceButton" type="button" onclick="completeMissingAttendance()" class="w-full rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white transition hover:bg-emerald-700">Lengkapi Dulu</button>
+                        <button type="button" onclick="saveAttendance(true)" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-bold text-slate-700 transition hover:bg-slate-50">Tetap Simpan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: LAPORAN & REKAPITULASI ================= -->
+        <section id="tab-laporan" class="space-y-6 hidden">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 font-display flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-6 h-6 text-[#0b7a35]"></i>
+                    Rekapitulasi Kehadiran Bulanan
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+                    <div>
+                        <label for="reportAcademicYear" class="block text-sm font-bold text-slate-500 mb-1">Tahun Ajaran</label>
+                        <input id="reportAcademicYear" type="text" inputmode="numeric" maxlength="9" placeholder="2026/2027" aria-describedby="reportAcademicYearError" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm font-bold rounded-xl p-2.5">
+                        <p id="reportAcademicYearError" class="hidden mt-1 text-xs font-semibold text-rose-600">Contoh penulisan: 2026/2027</p>
+                    </div>
+                    <div>
+                        <label for="reportMonth" class="block text-sm font-bold text-slate-500 mb-1">Pilih Bulan</label>
+                        <select id="reportMonth" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm font-bold rounded-xl p-2.5"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-500 mb-1">Pilih Kelas</label>
+                        <select id="reportClass" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm font-bold rounded-xl p-2.5">
+                            <option value="A1">Kelas A</option>
+                            <option value="A2">Kelas B</option>
+                            <option value="B1">Kelas C</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="renderReport()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-2.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="filter" class="w-4 h-4"></i> Tampilkan Rekap
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                <th class="p-3.5">No</th>
+                                <th class="p-3.5">Nama Siswa</th>
+                                <th class="p-3.5 text-center">Hadir (H)</th>
+                                <th class="p-3.5 text-center">Sakit (S)</th>
+                                <th class="p-3.5 text-center">Izin (I)</th>
+                                <th class="p-3.5 text-center">Alpa (A)</th>
+                                <th class="p-3.5 text-center">Persentase</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody" class="divide-y divide-slate-100">
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="inactiveReportSection" class="mt-6 hidden">
+                    <h3 class="mb-3 text-lg font-bold text-slate-800">Siswa Nonaktif</h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                    <th class="p-3.5">No</th>
+                                    <th class="p-3.5">Nama Siswa</th>
+                                    <th class="p-3.5 text-center">Hadir (H)</th>
+                                    <th class="p-3.5 text-center">Sakit (S)</th>
+                                    <th class="p-3.5 text-center">Izin (I)</th>
+                                    <th class="p-3.5 text-center">Alpa (A)</th>
+                                    <th class="p-3.5 text-center">Persentase</th>
+                                    <th class="p-3.5">Tanggal Keluar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inactiveReportTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: PENCARIAN & RIWAYAT ================= -->
+        <section id="tab-riwayat" class="space-y-6 hidden">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                <h2 class="text-xl font-bold text-slate-800 mb-4 font-display flex items-center gap-2">
+                    <i data-lucide="search" class="w-6 h-6 text-[#0b7a35]"></i>
+                    Pencarian Data Absensi Lama
+                </h2>
+
+                <!-- Search Input -->
+                <div class="relative mb-6">
+                    <i data-lucide="search" class="w-5 h-5 absolute left-3.5 top-3.5 text-slate-400"></i>
+                    <input type="text" id="searchInput" onkeyup="searchHistory()" placeholder="Cari nama siswa atau kata kunci..." class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <!-- Search Results Timeline / Cards -->
+                <div id="searchResults" class="space-y-3">
+                    <!-- Dynamic rendering -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Simple Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 transition-opacity duration-300 opacity-0 pointer-events-none z-50">
+        <i data-lucide="info" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toastMsg" class="text-sm font-medium">Notifikasi</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 font-medium">
+            &copy; 2026 TKA Miftahul-huda.
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+const studentsA1 = [];
+        const studentsByClass = {
+            A1: studentsA1,
+            A2: [],
+            B1: []
+        };
+        let students = [];
+        let currentTeacher = null;
+        let activeClass = 'A1';
+        let activeDate = '';
+        let savedAttendanceByClassDate = {};
+        const STUDENT_STORAGE_KEY = 'tkaRegisteredStudents';
+        const INACTIVE_STUDENT_STORAGE_KEY = 'tkaInactiveStudents';
+        let registeredStudents = [];
+        let editingStudentId = null;
+        let inactiveStudentsById = {};
+        let attendanceState = {};
+        let hasUnsavedChanges = false;
+        let highlightIncompleteAttendance = false;
+        let pendingIncompleteStudentIds = [];
+
+        function login(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const password = document.getElementById('loginPin').value;
+            if (!user || !password) {
+                document.getElementById('loginError').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('loginError').classList.add('hidden');
+            e.target.reset();
+
+            const kelas = document.getElementById('classSelect').value;
+            activeClass = kelas;
+            activeDate = document.getElementById('dateInput').value;
+            currentTeacher = { name: user, kelas: kelas };
+            students = getAttendanceStudents(activeClass, activeDate);
+            attendanceState = {};
+            hasUnsavedChanges = false;
+            document.getElementById('reportClass').value = kelas;
+            document.getElementById('teacherName').innerText = user;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('tabNavigation').style.display = '';
+            switchTab('dashboard');
+            renderStudentList();
+            updateStats();
+            renderReport();
+            searchHistory();
+        }
+
+        function getClassLabel(kelas) {
+            return { A1: 'A', A2: 'B', B1: 'C' }[kelas];
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function formatDisplayDate(date) {
+            const [year, month, day] = date.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function getStudentById(id) {
+            return Object.values(studentsByClass).flat().find(student => student.id === Number(id));
+        }
+
+        function sortClassStudents(kelas) {
+            studentsByClass[kelas].sort((first, second) =>
+                first.name.localeCompare(second.name, 'id', { sensitivity: 'base' })
+            );
+        }
+
+        function isStudentActiveOnDate(studentId, date) {
+            const exitDate = inactiveStudentsById[studentId];
+            return !exitDate || date < exitDate;
+        }
+
+        function getAttendanceStudents(kelas, date) {
+            return studentsByClass[kelas].filter(student =>
+                !inactiveStudentsById[student.id] && isStudentActiveOnDate(student.id, date)
+            );
+        }
+
+        function getTodayDateString() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function isValidDateString(date) {
+            if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+            const parsedDate = new Date(`${date}T00:00:00Z`);
+            return !Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === date;
+        }
+
+        function openInactiveStudentsModal() {
+            document.getElementById('studentExitDate').value = getTodayDateString();
+            renderActiveStudentOptions();
+            renderInactiveStudents();
+            document.getElementById('inactiveStudentsModal').classList.remove('hidden');
+            document.getElementById('inactiveStudentsModal').classList.add('flex');
+            document.getElementById('studentToDeactivate').focus();
+        }
+
+        function closeInactiveStudentsModal() {
+            document.getElementById('inactiveStudentsModal').classList.add('hidden');
+            document.getElementById('inactiveStudentsModal').classList.remove('flex');
+        }
+
+        function renderActiveStudentOptions() {
+            const select = document.getElementById('studentToDeactivate');
+            const activeEntries = Object.entries(studentsByClass).flatMap(([kelas, classStudents]) =>
+                classStudents
+                    .filter(student => !inactiveStudentsById[student.id])
+                    .map(student => ({ student, kelas }))
+            );
+            select.innerHTML = '<option value="">Pilih siswa aktif</option>';
+            activeEntries.forEach(({ student, kelas }) => {
+                const option = document.createElement('option');
+                option.value = student.id;
+                option.textContent = `${student.name} — Kelas ${getClassLabel(kelas)}`;
+                select.appendChild(option);
+            });
+            document.getElementById('deactivateStudentButton').disabled = activeEntries.length === 0;
+        }
+
+        function saveInactiveStudentStatuses(updatedStatuses) {
+            try {
+                localStorage.setItem(INACTIVE_STUDENT_STORAGE_KEY, JSON.stringify(updatedStatuses));
+                return true;
+            } catch (error) {
+                console.error('Gagal menyimpan status siswa ke penyimpanan browser.', error);
+                showToast('Gagal menyimpan perubahan status siswa.');
+                return false;
+            }
+        }
+
+        function refreshActiveStudentRoster() {
+            students = getAttendanceStudents(activeClass, activeDate);
+            updateUnsavedChanges();
+            renderStudentList();
+            updateStats();
+        }
+
+        function confirmStudentDeactivation() {
+            const student = getStudentById(document.getElementById('studentToDeactivate').value);
+            const exitDate = document.getElementById('studentExitDate').value;
+            if (!student || inactiveStudentsById[student.id] || !isValidDateString(exitDate)) {
+                showToast('Pilih siswa aktif dan tanggal keluar yang valid.');
+                return;
+            }
+            if (!window.confirm(`Nonaktifkan ${student.name}?`)) {
+                return;
+            }
+
+            const updatedStatuses = { ...inactiveStudentsById, [student.id]: exitDate };
+            if (!saveInactiveStudentStatuses(updatedStatuses)) return;
+
+            inactiveStudentsById = updatedStatuses;
+            const studentClass = Object.keys(studentsByClass).find(kelas =>
+                studentsByClass[kelas].some(item => item.id === student.id)
+            );
+            if (studentClass === activeClass) refreshActiveStudentRoster();
+            renderInactiveStudents();
+            renderActiveStudentOptions();
+            renderReport();
+            searchHistory();
+            showToast('Siswa berhasil dinonaktifkan.');
+        }
+
+        function renderInactiveStudents() {
+            const container = document.getElementById('inactiveStudentsList');
+            const entries = Object.entries(studentsByClass).flatMap(([kelas, classStudents]) =>
+                classStudents
+                    .filter(student => inactiveStudentsById[student.id])
+                    .map(student => ({ student, kelas }))
+            );
+            container.innerHTML = '';
+            if (entries.length === 0) {
+                container.innerHTML = '<p class="p-4 text-sm text-slate-500">Belum ada siswa nonaktif.</p>';
+                return;
+            }
+
+            entries.forEach(({ student, kelas }) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between gap-4 p-4';
+                item.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-800">${escapeHtml(student.name)}</p>
+                        <p class="text-xs font-semibold text-slate-500">Kelas ${getClassLabel(kelas)} · Tanggal keluar: ${formatDisplayDate(inactiveStudentsById[student.id])}</p>
+                    </div>
+                    <button type="button" onclick="reactivateStudent(${student.id})" class="shrink-0 rounded-xl bg-emerald-100 px-3 py-2 text-sm font-bold text-emerald-700 transition hover:bg-emerald-200">
+                        Aktifkan Kembali
+                    </button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function reactivateStudent(id) {
+            const student = getStudentById(id);
+            if (!student || !inactiveStudentsById[student.id]) {
+                showToast('Data siswa nonaktif tidak ditemukan.');
+                return;
+            }
+            const updatedStatuses = { ...inactiveStudentsById };
+            delete updatedStatuses[student.id];
+            if (!saveInactiveStudentStatuses(updatedStatuses)) return;
+
+            inactiveStudentsById = updatedStatuses;
+            const studentClass = Object.keys(studentsByClass).find(kelas =>
+                studentsByClass[kelas].some(item => item.id === student.id)
+            );
+            if (studentClass === activeClass) refreshActiveStudentRoster();
+            renderInactiveStudents();
+            renderActiveStudentOptions();
+            renderReport();
+            searchHistory();
+            showToast('Siswa berhasil diaktifkan kembali.');
+        }
+
+        function openDeleteStudentModal() {
+            renderDeleteStudentOptions();
+            document.getElementById('deleteStudentModal').classList.remove('hidden');
+            document.getElementById('deleteStudentModal').classList.add('flex');
+            document.getElementById('studentToDelete').focus();
+        }
+
+        function closeDeleteStudentModal() {
+            document.getElementById('deleteStudentModal').classList.add('hidden');
+            document.getElementById('deleteStudentModal').classList.remove('flex');
+        }
+
+        function renderDeleteStudentOptions() {
+            const select = document.getElementById('studentToDelete');
+            const entries = Object.entries(studentsByClass).flatMap(([kelas, classStudents]) =>
+                classStudents.map(student => ({ student, kelas }))
+            ).sort((first, second) =>
+                first.student.name.localeCompare(second.student.name, 'id', { sensitivity: 'base' })
+            );
+
+            select.innerHTML = '<option value="">Pilih siswa</option>';
+            entries.forEach(({ student, kelas }) => {
+                const option = document.createElement('option');
+                option.value = String(student.id);
+                option.textContent = `${student.name} — Kelas ${getClassLabel(kelas)}`;
+                select.appendChild(option);
+            });
+            select.disabled = entries.length === 0;
+            document.getElementById('deleteStudentButton').disabled = entries.length === 0;
+            document.getElementById('deleteStudentEmpty').classList.toggle('hidden', entries.length > 0);
+        }
+
+        function confirmStudentDeletion() {
+            const student = getStudentById(document.getElementById('studentToDelete').value);
+            const studentClass = student && Object.keys(studentsByClass).find(kelas =>
+                studentsByClass[kelas].some(item => item.id === student.id)
+            );
+            if (!student || !studentClass) {
+                showToast('Pilih siswa yang akan dihapus.');
+                return;
+            }
+            if (!window.confirm(`Hapus ${student.name} beserta seluruh data absensi dan riwayatnya?`)) {
+                return;
+            }
+
+            const updatedRegisteredStudents = registeredStudents.filter(item => item.id !== student.id);
+            const updatedInactiveStatuses = { ...inactiveStudentsById };
+            delete updatedInactiveStatuses[student.id];
+            const updatedAttendanceRecords = {};
+            Object.entries(savedAttendanceByClassDate).forEach(([key, attendance]) => {
+                const updatedAttendance = { ...attendance };
+                const hadStudentRecord = Object.prototype.hasOwnProperty.call(updatedAttendance, student.id);
+                delete updatedAttendance[student.id];
+                if (!hadStudentRecord || Object.keys(updatedAttendance).length > 0) {
+                    updatedAttendanceRecords[key] = updatedAttendance;
+                }
+            });
+
+            const storageUpdates = {
+                [STUDENT_STORAGE_KEY]: JSON.stringify(updatedRegisteredStudents),
+                [INACTIVE_STUDENT_STORAGE_KEY]: JSON.stringify(updatedInactiveStatuses),
+                [ATTENDANCE_STORAGE_KEY]: JSON.stringify(updatedAttendanceRecords)
+            };
+            let previousStorageValues;
+            try {
+                previousStorageValues = {};
+                Object.keys(storageUpdates).forEach(key => {
+                    previousStorageValues[key] = localStorage.getItem(key);
+                });
+                Object.entries(storageUpdates).forEach(([key, value]) => {
+                    localStorage.setItem(key, value);
+                });
+            } catch (error) {
+                if (previousStorageValues) {
+                    Object.entries(previousStorageValues).forEach(([key, value]) => {
+                        try {
+                            if (value === null) localStorage.removeItem(key);
+                            else localStorage.setItem(key, value);
+                        } catch (restoreError) {
+                            console.error('Gagal memulihkan data siswa setelah penghapusan gagal.', restoreError);
+                        }
+                    });
+                }
+                console.error('Gagal menghapus data siswa dari penyimpanan browser.', error);
+                showToast('Gagal menghapus data siswa.');
+                return;
+            }
+
+            const classStudents = studentsByClass[studentClass];
+            const studentIndex = classStudents.findIndex(item => item.id === student.id);
+            if (studentIndex >= 0) classStudents.splice(studentIndex, 1);
+            registeredStudents = updatedRegisteredStudents;
+            inactiveStudentsById = updatedInactiveStatuses;
+            savedAttendanceByClassDate = updatedAttendanceRecords;
+            delete attendanceState[student.id];
+            pendingIncompleteStudentIds = pendingIncompleteStudentIds.filter(id => id !== student.id);
+            students = getAttendanceStudents(activeClass, activeDate);
+            updateUnsavedChanges();
+            renderStudentList();
+            updateStats();
+            closeDeleteStudentModal();
+            renderInactiveStudents();
+            renderActiveStudentOptions();
+            renderReport();
+            searchHistory();
+            showToast(`${student.name} dan data absensinya berhasil dihapus.`);
+        }
+
+        function toggleStudentManagementMenu() {
+            const menu = document.getElementById('studentManagementMenu');
+            const trigger = document.getElementById('studentManagementTrigger');
+            const isOpening = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isOpening);
+            trigger.setAttribute('aria-expanded', String(isOpening));
+        }
+
+        function closeStudentManagementMenu(restoreFocus = false) {
+            document.getElementById('studentManagementMenu').classList.add('hidden');
+            const trigger = document.getElementById('studentManagementTrigger');
+            trigger.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) trigger.focus();
+        }
+
+        function runStudentManagementAction(action) {
+            closeStudentManagementMenu();
+            switch (action) {
+                case 'add':
+                    openAddStudentForm();
+                    break;
+                case 'edit':
+                    openEditStudentForm();
+                    break;
+                case 'inactive':
+                    openInactiveStudentsModal();
+                    break;
+                case 'delete':
+                    openDeleteStudentModal();
+                    break;
+            }
+        }
+
+        function openAddStudentForm() {
+            editingStudentId = null;
+            document.getElementById('studentForm').reset();
+            document.getElementById('studentFormTitle').innerText = 'Tambah Siswa Baru';
+            document.getElementById('studentFormSubmitButton').innerText = 'Simpan Siswa';
+            document.getElementById('editStudentPicker').classList.add('hidden');
+            document.getElementById('studentFormFields').classList.remove('hidden');
+            document.getElementById('newStudentClass').value = activeClass;
+            document.getElementById('addStudentError').classList.add('hidden');
+            document.getElementById('addStudentModal').classList.remove('hidden');
+            document.getElementById('addStudentModal').classList.add('flex');
+            document.getElementById('newStudentName').focus();
+        }
+
+        function openEditStudentForm() {
+            const allStudents = Object.values(studentsByClass).flat();
+            if (allStudents.length === 0) {
+                showToast('Tambahkan siswa sebelum mengedit data.');
+                return;
+            }
+
+            editingStudentId = null;
+            document.getElementById('studentForm').reset();
+            document.getElementById('studentFormTitle').innerText = 'Edit Data Siswa';
+            document.getElementById('studentFormSubmitButton').innerText = 'Simpan Perubahan';
+            document.getElementById('editStudentPicker').classList.remove('hidden');
+            document.getElementById('studentFormFields').classList.add('hidden');
+            document.getElementById('addStudentError').classList.add('hidden');
+
+            const select = document.getElementById('studentToEdit');
+            select.innerHTML = '<option value="">Pilih siswa</option>';
+            Object.entries(studentsByClass).forEach(([kelas, classStudents]) => {
+                classStudents.forEach(student => {
+                    const option = document.createElement('option');
+                    option.value = String(student.id);
+                    option.textContent = `${student.name} — Kelas ${getClassLabel(kelas)}`;
+                    select.appendChild(option);
+                });
+            });
+
+            document.getElementById('addStudentModal').classList.remove('hidden');
+            document.getElementById('addStudentModal').classList.add('flex');
+            select.focus();
+        }
+
+        function loadStudentForEdit() {
+            const student = getStudentById(document.getElementById('studentToEdit').value);
+            editingStudentId = student ? student.id : null;
+            document.getElementById('studentFormFields').classList.toggle('hidden', !student);
+            document.getElementById('addStudentError').classList.add('hidden');
+            if (!student) {
+                document.getElementById('newStudentName').value = '';
+                document.getElementById('newStudentNumber').value = '';
+                document.getElementById('newStudentGender').value = '';
+                document.getElementById('newStudentClass').value = activeClass;
+                return;
+            }
+
+            document.getElementById('newStudentName').value = student.name;
+            document.getElementById('newStudentNumber').value = student.studentNumber || '';
+            document.getElementById('newStudentGender').value = student.gender;
+            const kelas = Object.keys(studentsByClass).find(className =>
+                studentsByClass[className].some(item => item.id === student.id)
+            );
+            document.getElementById('newStudentClass').value = kelas;
+        }
+
+        function closeAddStudentForm() {
+            document.getElementById('addStudentModal').classList.add('hidden');
+            document.getElementById('addStudentModal').classList.remove('flex');
+            editingStudentId = null;
+        }
+
+        function saveStudentForm(event) {
+            const isEditing = !document.getElementById('editStudentPicker').classList.contains('hidden');
+            if (!isEditing) {
+                addStudent(event);
+                return;
+            }
+            if (editingStudentId === null) {
+                event.preventDefault();
+                showToast('Pilih siswa yang akan diedit.');
+                return;
+            }
+            editStudent(event);
+        }
+
+        function addStudent(event) {
+            event.preventDefault();
+            const name = document.getElementById('newStudentName').value.trim();
+            const studentNumber = document.getElementById('newStudentNumber').value.trim();
+            const gender = document.getElementById('newStudentGender').value;
+            const kelas = document.getElementById('newStudentClass').value;
+            const errorElement = document.getElementById('addStudentError');
+            if (!name || !studentNumber || !['L', 'P'].includes(gender) || !studentsByClass[kelas]) {
+                errorElement.innerText = 'Lengkapi semua data siswa dengan benar.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const duplicateNumber = Object.values(studentsByClass).flat().some(student =>
+                String(student.studentNumber || `20260${student.id}`) === studentNumber
+            );
+            if (duplicateNumber) {
+                errorElement.innerText = 'Nomor induk sudah digunakan.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const allStudents = Object.values(studentsByClass).flat();
+            const student = {
+                id: Math.max(0, ...allStudents.map(existingStudent => existingStudent.id)) + 1,
+                name,
+                studentNumber,
+                gender
+            };
+            const savedStudents = [...registeredStudents, { ...student, kelas }];
+            try {
+                localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(savedStudents));
+            } catch (error) {
+                console.error('Gagal menyimpan data siswa ke penyimpanan browser.', error);
+                errorElement.innerText = 'Gagal menyimpan data siswa.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            registeredStudents = savedStudents;
+            studentsByClass[kelas].push(student);
+            sortClassStudents(kelas);
+            if (kelas === activeClass) {
+                students = getAttendanceStudents(activeClass, activeDate);
+                updateUnsavedChanges();
+                renderStudentList();
+                updateStats();
+            }
+            renderReport();
+            searchHistory();
+            event.target.reset();
+            closeAddStudentForm();
+            showToast('Siswa berhasil ditambahkan.');
+        }
+
+        function editStudent(event) {
+            event.preventDefault();
+            const student = getStudentById(editingStudentId);
+            const studentClass = student && Object.keys(studentsByClass).find(kelas =>
+                studentsByClass[kelas].some(item => item.id === student.id)
+            );
+            const name = document.getElementById('newStudentName').value.trim();
+            const studentNumber = document.getElementById('newStudentNumber').value.trim();
+            const gender = document.getElementById('newStudentGender').value;
+            const kelas = document.getElementById('newStudentClass').value;
+            const errorElement = document.getElementById('addStudentError');
+
+            if (!student || !studentClass || !name || !studentNumber ||
+                !['L', 'P'].includes(gender) || !studentsByClass[kelas]) {
+                errorElement.innerText = 'Lengkapi semua data siswa dengan benar.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const duplicateNumber = Object.values(studentsByClass).flat().some(existingStudent =>
+                existingStudent.id !== student.id &&
+                String(existingStudent.studentNumber || `20260${existingStudent.id}`) === studentNumber
+            );
+            if (duplicateNumber) {
+                errorElement.innerText = 'Nomor induk sudah digunakan.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const classChanged = studentClass !== kelas;
+            const savedOldRecord = savedAttendanceByClassDate[getAttendanceKey(studentClass, activeDate)] || {};
+            const hasUnsavedStudentAttendance = studentClass === activeClass &&
+                (attendanceState[student.id] || null) !== (savedOldRecord[student.id] || null);
+            if (classChanged && hasUnsavedStudentAttendance &&
+                !window.confirm('Status absensi siswa ini yang belum disimpan akan dibuang jika kelas diubah. Lanjutkan?')) {
+                return;
+            }
+
+            const updatedStudent = { id: student.id, name, studentNumber, gender };
+            const updatedRegisteredStudents = registeredStudents.map(existingStudent =>
+                existingStudent.id === student.id
+                    ? { ...updatedStudent, kelas }
+                    : existingStudent
+            );
+            if (!updatedRegisteredStudents.some(existingStudent => existingStudent.id === student.id)) {
+                errorElement.innerText = 'Data siswa tidak dapat ditemukan.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const updatedAttendanceRecords = { ...savedAttendanceByClassDate };
+            if (classChanged) {
+                Object.entries(savedAttendanceByClassDate).forEach(([key, attendance]) => {
+                    const [recordClass, date] = key.split('|');
+                    if (recordClass !== studentClass ||
+                        !Object.prototype.hasOwnProperty.call(attendance, student.id)) return;
+
+                    const status = attendance[student.id];
+                    const remainingAttendance = { ...attendance };
+                    delete remainingAttendance[student.id];
+                    if (Object.keys(remainingAttendance).length > 0) {
+                        updatedAttendanceRecords[key] = remainingAttendance;
+                    } else {
+                        delete updatedAttendanceRecords[key];
+                    }
+
+                    const targetKey = getAttendanceKey(kelas, date);
+                    updatedAttendanceRecords[targetKey] = {
+                        ...(updatedAttendanceRecords[targetKey] || {}),
+                        [student.id]: status
+                    };
+                });
+            }
+
+            const storageUpdates = {
+                [STUDENT_STORAGE_KEY]: JSON.stringify(updatedRegisteredStudents)
+            };
+            if (classChanged) {
+                storageUpdates[ATTENDANCE_STORAGE_KEY] = JSON.stringify(updatedAttendanceRecords);
+            }
+
+            let previousStorageValues = {};
+            try {
+                Object.keys(storageUpdates).forEach(key => {
+                    previousStorageValues[key] = localStorage.getItem(key);
+                });
+                Object.entries(storageUpdates).forEach(([key, value]) => {
+                    localStorage.setItem(key, value);
+                });
+            } catch (error) {
+                Object.entries(previousStorageValues).forEach(([key, value]) => {
+                    try {
+                        if (value === null) localStorage.removeItem(key);
+                        else localStorage.setItem(key, value);
+                    } catch (restoreError) {
+                        console.error('Gagal memulihkan data siswa setelah pengubahan gagal.', restoreError);
+                    }
+                });
+                console.error('Gagal menyimpan perubahan data siswa.', error);
+                errorElement.innerText = 'Gagal menyimpan perubahan data siswa.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            const originalClassStudents = studentsByClass[studentClass];
+            const originalIndex = originalClassStudents.findIndex(item => item.id === student.id);
+            if (classChanged) {
+                if (originalIndex >= 0) originalClassStudents.splice(originalIndex, 1);
+                studentsByClass[kelas].push(updatedStudent);
+                sortClassStudents(studentClass);
+                sortClassStudents(kelas);
+                savedAttendanceByClassDate = updatedAttendanceRecords;
+                if (studentClass === activeClass) delete attendanceState[student.id];
+                if (kelas === activeClass) {
+                    const currentRecord = savedAttendanceByClassDate[getAttendanceKey(activeClass, activeDate)] || {};
+                    if (currentRecord[student.id]) attendanceState[student.id] = currentRecord[student.id];
+                    else delete attendanceState[student.id];
+                }
+            } else if (originalIndex >= 0) {
+                originalClassStudents[originalIndex] = updatedStudent;
+                sortClassStudents(studentClass);
+            }
+
+            registeredStudents = updatedRegisteredStudents;
+            students = getAttendanceStudents(activeClass, activeDate);
+            updateUnsavedChanges();
+            renderStudentList();
+            updateStats();
+            renderInactiveStudents();
+            renderActiveStudentOptions();
+            renderDeleteStudentOptions();
+            renderReport();
+            searchHistory();
+            closeAddStudentForm();
+            showToast('Data siswa berhasil diperbarui.');
+        }
+
+        function selectAttendanceClass(kelas) {
+            document.getElementById('classSelect').value = kelas;
+            changeAttendanceSelection();
+        }
+
+        function updateClassPills() {
+            document.querySelectorAll('.class-pill').forEach(button => {
+                const isSelected = button.dataset.class === activeClass;
+                button.setAttribute('aria-pressed', String(isSelected));
+                button.className = isSelected
+                    ? 'class-pill h-11 w-14 rounded-full bg-emerald-600 text-sm font-bold text-white transition-colors'
+                    : 'class-pill h-11 w-14 rounded-full bg-slate-100 text-sm font-bold text-slate-700 transition-colors';
+            });
+        }
+
+        function changeAttendanceSelection() {
+            const selectedClass = document.getElementById('classSelect').value;
+            const selectedDate = document.getElementById('dateInput').value;
+            if (selectedClass === activeClass && selectedDate === activeDate) return;
+
+            if (!selectedDate) {
+                document.getElementById('dateInput').value = activeDate;
+                showToast('Pilih tanggal absensi yang valid.');
+                return;
+            }
+
+            if (!confirmDiscardUnsaved('mengganti kelas atau tanggal')) {
+                document.getElementById('classSelect').value = activeClass;
+                document.getElementById('dateInput').value = activeDate;
+                return;
+            }
+
+            highlightIncompleteAttendance = false;
+            pendingIncompleteStudentIds = [];
+            activeClass = selectedClass;
+            activeDate = selectedDate;
+            currentTeacher.kelas = activeClass;
+            students = getAttendanceStudents(activeClass, activeDate);
+            loadActiveAttendance();
+            updateClassPills();
+            renderStudentList();
+            updateStats();
+        }
+
+        function confirmDiscardUnsaved(action) {
+            if (!hasUnsavedChanges) return true;
+            return window.confirm(`Ada perubahan absensi yang belum disimpan. Buang perubahan dan ${action}?`);
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('loginPin');
+            const isPasswordHidden = passwordInput.type === 'password';
+            passwordInput.type = isPasswordHidden ? 'text' : 'password';
+            document.getElementById('showPasswordIcon').classList.toggle('hidden', !isPasswordHidden);
+            document.getElementById('hidePasswordIcon').classList.toggle('hidden', isPasswordHidden);
+
+            const button = passwordInput.nextElementSibling;
+            const label = isPasswordHidden ? 'Sembunyikan password' : 'Tampilkan password';
+            button.setAttribute('aria-label', label);
+            button.title = label;
+        }
+
+        function resetPasswordVisibility() {
+            const passwordInput = document.getElementById('loginPin');
+            passwordInput.type = 'password';
+            document.getElementById('showPasswordIcon').classList.add('hidden');
+            document.getElementById('hidePasswordIcon').classList.remove('hidden');
+
+            const button = passwordInput.nextElementSibling;
+            button.setAttribute('aria-label', 'Tampilkan password');
+            button.title = 'Tampilkan password';
+        }
+
+        function logout() {
+            if (!window.confirm('Yakin ingin keluar?')) return;
+            if (!confirmDiscardUnsaved('keluar')) return;
+            currentTeacher = null;
+            students = [];
+            attendanceState = {};
+            hasUnsavedChanges = false;
+            highlightIncompleteAttendance = false;
+            pendingIncompleteStudentIds = [];
+            closeIncompleteAttendanceModal();
+            ['studentListContainer', 'reportTableBody', 'searchResults'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+            resetPasswordVisibility();
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('tabNavigation').style.display = 'none';
+            document.getElementById('loginUser').focus();
+        }
+
+        const ATTENDANCE_STORAGE_KEY = 'tkaSavedAttendanceByClassDate';
+        let toastTimer;
+
+        function getAttendanceKey(kelas, date) {
+            return `${kelas}|${date}`;
+        }
+
+        function getIncompleteAttendanceStudents() {
+            const savedRecord = savedAttendanceByClassDate[getAttendanceKey(activeClass, activeDate)] || {};
+            return students.filter(student =>
+                !attendanceState[student.id] && !savedRecord[student.id]
+            );
+        }
+
+        function openIncompleteAttendanceModal(incompleteStudents) {
+            pendingIncompleteStudentIds = incompleteStudents.map(student => student.id);
+            document.getElementById('incompleteAttendanceTitle').textContent =
+                `${incompleteStudents.length} siswa belum diabsen`;
+            document.getElementById('incompleteAttendanceList').innerHTML = incompleteStudents
+                .map(student => `<li>${escapeHtml(student.name)}</li>`)
+                .join('');
+            const modal = document.getElementById('incompleteAttendanceModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('completeMissingAttendanceButton').focus();
+        }
+
+        function closeIncompleteAttendanceModal() {
+            const modal = document.getElementById('incompleteAttendanceModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeMissingAttendance() {
+            const firstIncompleteId = pendingIncompleteStudentIds[0];
+            pendingIncompleteStudentIds = [];
+            highlightIncompleteAttendance = true;
+            closeIncompleteAttendanceModal();
+            renderStudentList();
+            const firstIncompleteRow = document.getElementById(`attendance-student-${firstIncompleteId}`);
+            if (firstIncompleteRow) {
+                firstIncompleteRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function loadRegisteredStudents() {
+            let storedData;
+            try {
+                storedData = localStorage.getItem(STUDENT_STORAGE_KEY);
+            } catch (error) {
+                console.error('Gagal membaca data siswa dari penyimpanan browser.', error);
+                showToast('Penyimpanan data siswa tidak tersedia.');
+                return;
+            }
+            if (!storedData) return;
+
+            try {
+                const parsedData = JSON.parse(storedData);
+                const validClasses = Object.keys(studentsByClass);
+                const existingIds = new Set(Object.values(studentsByClass).flat().map(student => student.id));
+                const isValidData = Array.isArray(parsedData) && parsedData.every(student => {
+                    if (!student ||
+                        !Number.isInteger(student.id) ||
+                        student.id <= 0 ||
+                        existingIds.has(student.id) ||
+                        typeof student.name !== 'string' ||
+                        !student.name.trim() ||
+                        typeof student.studentNumber !== 'string' ||
+                        !student.studentNumber.trim() ||
+                        !['L', 'P'].includes(student.gender) ||
+                        !validClasses.includes(student.kelas)) return false;
+                    existingIds.add(student.id);
+                    return true;
+                });
+                if (!isValidData) throw new Error('Format data siswa tersimpan tidak valid.');
+
+                registeredStudents = parsedData;
+                registeredStudents.forEach(({ kelas, ...student }) => studentsByClass[kelas].push(student));
+                Object.keys(studentsByClass).forEach(sortClassStudents);
+            } catch (error) {
+                console.error('Gagal membaca data siswa tersimpan.', error);
+                showToast('Data siswa tersimpan tidak dapat dibaca.');
+            }
+        }
+
+        function loadInactiveStudentStatuses() {
+            let storedData;
+            try {
+                storedData = localStorage.getItem(INACTIVE_STUDENT_STORAGE_KEY);
+            } catch (error) {
+                console.error('Gagal membaca status siswa dari penyimpanan browser.', error);
+                showToast('Penyimpanan status siswa tidak tersedia.');
+                return;
+            }
+            if (!storedData) return;
+
+            try {
+                const parsedData = JSON.parse(storedData);
+                const knownStudentIds = new Set(Object.values(studentsByClass).flat().map(student => student.id));
+                const isValidData = parsedData &&
+                    typeof parsedData === 'object' &&
+                    !Array.isArray(parsedData) &&
+                    Object.entries(parsedData).every(([id, exitDate]) =>
+                        Number.isInteger(Number(id)) &&
+                        Number(id) > 0 &&
+                        String(Number(id)) === id &&
+                        knownStudentIds.has(Number(id)) &&
+                        isValidDateString(exitDate)
+                    );
+                if (!isValidData) throw new Error('Format status siswa tersimpan tidak valid.');
+                inactiveStudentsById = parsedData;
+            } catch (error) {
+                console.error('Gagal membaca status siswa tersimpan.', error);
+                showToast('Status siswa tersimpan tidak dapat dibaca.');
+            }
+        }
+
+        function loadSavedAttendance() {
+            let storedData;
+            try {
+                storedData = localStorage.getItem(ATTENDANCE_STORAGE_KEY);
+            } catch (error) {
+                console.error('Gagal membaca data absensi dari penyimpanan browser.', error);
+                showToast('Penyimpanan absensi tidak tersedia.');
+                return;
+            }
+            if (!storedData) return;
+
+            try {
+                const parsedData = JSON.parse(storedData);
+                const validStatuses = ['hadir', 'sakit', 'izin', 'alpa'];
+                const isValidData = parsedData &&
+                    typeof parsedData === 'object' &&
+                    !Array.isArray(parsedData) &&
+                    Object.entries(parsedData).every(([key, record]) => {
+                        const [kelas, date] = key.split('|');
+                        if (!studentsByClass[kelas] || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+                        if (!record || typeof record !== 'object' || Array.isArray(record)) return false;
+
+                        const studentIds = new Set(studentsByClass[kelas].map(student => String(student.id)));
+                        return Object.entries(record).every(([id, status]) =>
+                            studentIds.has(id) && validStatuses.includes(status)
+                        );
+                    });
+                if (!isValidData) throw new Error('Format data absensi tidak valid.');
+                savedAttendanceByClassDate = parsedData;
+            } catch (error) {
+                console.error('Gagal membaca data absensi tersimpan.', error);
+                showToast('Data absensi tersimpan tidak dapat dibaca.');
+            }
+        }
+
+        function loadActiveAttendance() {
+            const key = getAttendanceKey(activeClass, activeDate);
+            attendanceState = { ...(savedAttendanceByClassDate[key] || {}) };
+            hasUnsavedChanges = false;
+        }
+
+        function updateUnsavedChanges() {
+            const savedRecord = savedAttendanceByClassDate[getAttendanceKey(activeClass, activeDate)] || {};
+            hasUnsavedChanges = students.some(student =>
+                (attendanceState[student.id] || null) !== (savedRecord[student.id] || null)
+            );
+        }
+
+        function getSavedAttendanceRecords() {
+            return Object.entries(savedAttendanceByClassDate).map(([key, attendance]) => {
+                const [kelas, date] = key.split('|');
+                return { kelas, date, attendance };
+            });
+        }
+
+        function initializeReportFilters() {
+            const today = new Date();
+            const currentMonth = today.getMonth() + 1;
+            const currentAcademicYear = currentMonth >= 7 ? today.getFullYear() : today.getFullYear() - 1;
+            document.getElementById('reportAcademicYear').value = `${currentAcademicYear}/${currentAcademicYear + 1}`;
+
+            const monthSelect = document.getElementById('reportMonth');
+            const months = [
+                { value: 1, label: 'Januari' },
+                { value: 2, label: 'Februari' },
+                { value: 3, label: 'Maret' },
+                { value: 4, label: 'April' },
+                { value: 5, label: 'Mei' },
+                { value: 6, label: 'Juni' },
+                { value: 7, label: 'Juli' },
+                { value: 8, label: 'Agustus' },
+                { value: 9, label: 'September' },
+                { value: 10, label: 'Oktober' },
+                { value: 11, label: 'November' },
+                { value: 12, label: 'Desember' }
+            ];
+
+            monthSelect.innerHTML = '';
+            months.forEach(month => {
+                const option = document.createElement('option');
+                option.value = String(month.value);
+                option.textContent = month.label;
+                monthSelect.appendChild(option);
+            });
+            monthSelect.value = String(currentMonth);
+            renderReport();
+        }
+
+        window.addEventListener('beforeunload', event => {
+            if (!hasUnsavedChanges) return;
+            event.preventDefault();
+            event.returnValue = '';
+        });
+
+        document.addEventListener('click', event => {
+            const control = document.getElementById('studentManagementControl');
+            if (control && !control.contains(event.target)) closeStudentManagementMenu();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' ||
+                document.getElementById('studentManagementMenu').classList.contains('hidden')) return;
+            event.preventDefault();
+            closeStudentManagementMenu(true);
+        });
+
+        // Initialize Page
+        window.onload = function() {
+            loadRegisteredStudents();
+            loadInactiveStudentStatuses();
+            loadSavedAttendance();
+            initializeReportFilters();
+
+            // Set Today's Date in Datepicker
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateInput').value = today;
+
+            // Render Icons
+            lucide.createIcons();
+        };
+
+        // Tab Switcher Logic
+        function switchTab(tabName) {
+            ['dashboard', 'laporan', 'riwayat'].forEach(t => {
+                const tabEl = document.getElementById(`tab-${t}`);
+                const navEl = document.getElementById(`nav-${t}`);
+                const isActive = t === tabName;
+                tabEl.classList.toggle('hidden', !isActive);
+                navEl.classList.toggle('is-active', isActive);
+            });
+            lucide.createIcons();
+        }
+
+        // Render Student List with Big Touch-friendly Status Buttons
+        function renderStudentList() {
+            const container = document.getElementById('studentListContainer');
+            container.innerHTML = '';
+            const savedRecord = savedAttendanceByClassDate[getAttendanceKey(activeClass, activeDate)] || {};
+
+            students.forEach((s, idx) => {
+                const currentStatus = attendanceState[s.id] || null;
+
+                const item = document.createElement('div');
+                item.id = `attendance-student-${s.id}`;
+                item.dataset.studentId = String(s.id);
+                item.className = "student-attendance-row p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition";
+                if (highlightIncompleteAttendance && !currentStatus && !savedRecord[s.id]) {
+                    item.classList.add('attendance-row-incomplete');
+                }
+
+                item.innerHTML = `
+                    <!-- Student Info -->
+                    <div class="flex items-center space-x-3">
+                            <div class="student-avatar w-10 h-10 rounded-full flex items-center justify-center shadow-sm">
+                                <i data-lucide="user" aria-hidden="true" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg">${escapeHtml(s.name)}</h3>
+                            <p class="text-xs text-slate-400 font-semibold">No. Induk: ${escapeHtml(s.studentNumber || `20260${s.id}`)}</p>
+                        </div>
+                    </div>
+
+                    <!-- Status Action Buttons (Large Touch Area) -->
+                    <div class="grid grid-cols-2 gap-[10px] w-full sm:grid-cols-4 sm:w-auto">
+                        <button onclick="setStatus(${s.id}, 'hadir')" class="status-hadir ${currentStatus === 'hadir' ? 'is-selected' : ''} h-10 min-w-[72px] rounded-full px-3 font-bold text-xs sm:text-sm flex items-center justify-center transition">
+                            <span>Hadir</span>
+                        </button>
+                        
+                        <button onclick="setStatus(${s.id}, 'sakit')" class="status-sakit ${currentStatus === 'sakit' ? 'is-selected' : ''} h-10 min-w-[72px] rounded-full px-3 font-bold text-xs sm:text-sm flex items-center justify-center transition">
+                            <span>Sakit</span>
+                        </button>
+
+                        <button onclick="setStatus(${s.id}, 'izin')" class="status-izin ${currentStatus === 'izin' ? 'is-selected' : ''} h-10 min-w-[72px] rounded-full px-3 font-bold text-xs sm:text-sm flex items-center justify-center transition">
+                            <span>Izin</span>
+                        </button>
+
+                        <button onclick="setStatus(${s.id}, 'alpa')" class="status-alpa ${currentStatus === 'alpa' ? 'is-selected' : ''} h-10 min-w-[72px] rounded-full px-3 font-bold text-xs sm:text-sm flex items-center justify-center transition">
+                            <span>Alpa</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        // Set Individual Status
+        function setStatus(id, status) {
+            attendanceState[id] = status;
+            updateUnsavedChanges();
+            renderStudentList();
+            updateStats();
+        }
+
+        // Action: Mark All Present
+        function markAllPresent() {
+            students.forEach(s => {
+                attendanceState[s.id] = 'hadir';
+            });
+            updateUnsavedChanges();
+            renderStudentList();
+            updateStats();
+            showToast('Semua siswa ditandai HADIR. Klik Simpan Absensi.');
+        }
+
+        function saveAttendance(allowIncomplete = false) {
+            if (allowIncomplete) {
+                closeIncompleteAttendanceModal();
+                pendingIncompleteStudentIds = [];
+                highlightIncompleteAttendance = false;
+                renderStudentList();
+            }
+
+            if (students.length === 0) {
+                showToast('Tambahkan siswa sebelum menyimpan absensi.');
+                return;
+            }
+
+            const incompleteStudents = getIncompleteAttendanceStudents();
+            if (incompleteStudents.length > 0 && !allowIncomplete) {
+                openIncompleteAttendanceModal(incompleteStudents);
+                return;
+            }
+
+            const selectedStudents = students.filter(student => attendanceState[student.id]);
+            if (selectedStudents.length === 0) {
+                showToast(incompleteStudents.length === 0
+                    ? 'Absensi kelas ini pada tanggal ini sudah disimpan'
+                    : 'Pilih status siswa yang akan disimpan.');
+                return;
+            }
+
+            const key = getAttendanceKey(activeClass, activeDate);
+            const hasExistingRecord = Object.prototype.hasOwnProperty.call(savedAttendanceByClassDate, key);
+            if (hasExistingRecord && !allowIncomplete) {
+                if (!window.confirm('Absensi kelas ini pada tanggal ini sudah disimpan. Perbarui hanya siswa yang dipilih ulang?')) {
+                    return;
+                }
+            }
+
+            const record = { ...(savedAttendanceByClassDate[key] || {}) };
+            selectedStudents.forEach(student => {
+                const status = attendanceState[student.id];
+                record[student.id] = status;
+            });
+
+            const updatedRecords = { ...savedAttendanceByClassDate, [key]: record };
+            try {
+                localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(updatedRecords));
+            } catch (error) {
+                console.error('Gagal menyimpan data absensi ke penyimpanan browser.', error);
+                showToast('Gagal menyimpan absensi.');
+                return;
+            }
+
+            savedAttendanceByClassDate = updatedRecords;
+            attendanceState = {};
+            hasUnsavedChanges = false;
+            highlightIncompleteAttendance = false;
+            pendingIncompleteStudentIds = [];
+            renderStudentList();
+            updateStats();
+            renderReport();
+            searchHistory();
+            showToast('Absensi kelas ini pada tanggal ini sudah disimpan', 3000);
+        }
+
+        // Update Automatic Stats
+        function updateStats() {
+            const total = students.length;
+            let hadir = 0, sakit = 0, izin = 0, alpa = 0, unmarked = 0;
+
+            students.forEach(s => {
+                const st = attendanceState[s.id];
+                if (st === 'hadir') hadir++;
+                else if (st === 'sakit') sakit++;
+                else if (st === 'izin') izin++;
+                else if (st === 'alpa') alpa++;
+                else unmarked++;
+            });
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-hadir').innerText = hadir;
+            document.getElementById('stat-sakit').innerText = sakit;
+            document.getElementById('stat-izin').innerText = izin;
+            document.getElementById('stat-alpa').innerText = alpa;
+            document.getElementById('stat-unmarked').innerText = unmarked;
+        }
+
+        function appendReportRows(tbody, reportStudents, records, includeExitDate) {
+            let rowIndex = 0;
+            reportStudents.forEach(student => {
+                const studentRecords = records.filter(record =>
+                    isStudentActiveOnDate(student.id, record.date)
+                );
+                const hasAttendanceData = studentRecords.some(record => record.attendance[student.id]);
+                if (studentRecords.length === 0 || (includeExitDate && !hasAttendanceData)) return;
+
+                const counts = { hadir: 0, sakit: 0, izin: 0, alpa: 0 };
+                studentRecords.forEach(record => {
+                    const status = record.attendance[student.id];
+                    if (status) counts[status]++;
+                });
+                const percentage = Math.round((counts.hadir / studentRecords.length) * 100);
+                const exitDateCell = includeExitDate
+                    ? `<td class="p-3.5">${escapeHtml(formatDisplayDate(inactiveStudentsById[student.id]))}</td>`
+                    : '';
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b border-slate-100 font-medium text-slate-700";
+                tr.innerHTML = `
+                    <td class="p-3.5 text-slate-400 font-bold">${++rowIndex}</td>
+                    <td class="p-3.5 font-bold text-slate-800">${escapeHtml(student.name)}</td>
+                    <td class="p-3.5 text-center text-emerald-600 font-bold">${counts.hadir}</td>
+                    <td class="p-3.5 text-center text-amber-600 font-bold">${counts.sakit}</td>
+                    <td class="p-3.5 text-center text-sky-600 font-bold">${counts.izin}</td>
+                    <td class="p-3.5 text-center text-rose-600 font-bold">${counts.alpa}</td>
+                    <td class="p-3.5 text-center">
+                        <span class="bg-emerald-100 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-bold">${percentage}%</span>
+                    </td>
+                    ${exitDateCell}
+                `;
+                tbody.appendChild(tr);
+            });
+            return rowIndex;
+        }
+
+        // Render monthly totals from saved attendance records only.
+        function renderReport() {
+            const academicYearInput = document.getElementById('reportAcademicYear');
+            const academicYearError = document.getElementById('reportAcademicYearError');
+            const academicYearMatch = /^(\d{4})\/(\d{4})$/.exec(academicYearInput.value);
+            if (!academicYearMatch || Number(academicYearMatch[2]) !== Number(academicYearMatch[1]) + 1) {
+                academicYearError.classList.remove('hidden');
+                academicYearInput.setAttribute('aria-invalid', 'true');
+                return;
+            }
+            academicYearError.classList.add('hidden');
+            academicYearInput.setAttribute('aria-invalid', 'false');
+
+            const tbody = document.getElementById('reportTableBody');
+            const inactiveTbody = document.getElementById('inactiveReportTableBody');
+            const inactiveSection = document.getElementById('inactiveReportSection');
+            tbody.innerHTML = '';
+            inactiveTbody.innerHTML = '';
+
+            const kelas = document.getElementById('reportClass').value;
+            const yearStart = Number(academicYearMatch[1]);
+            const monthNumber = Number(document.getElementById('reportMonth').value);
+            const month = String(monthNumber).padStart(2, '0');
+            const calendarYear = monthNumber >= 7 ? yearStart : yearStart + 1;
+            const records = getSavedAttendanceRecords().filter(record =>
+                record.kelas === kelas && record.date.startsWith(`${calendarYear}-${month}-`)
+            );
+            const classStudents = studentsByClass[kelas];
+            const today = getTodayDateString();
+            const activeStudents = classStudents.filter(student =>
+                isStudentActiveOnDate(student.id, today)
+            );
+            const inactiveStudents = classStudents.filter(student =>
+                !isStudentActiveOnDate(student.id, today)
+            );
+
+            const activeRowCount = appendReportRows(tbody, activeStudents, records, false);
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Belum ada absensi tersimpan untuk pilihan ini</td></tr>';
+            } else if (activeRowCount === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400 font-medium">Tidak ada siswa aktif pada tanggal laporan ini.</td></tr>';
+            }
+
+            const inactiveRowCount = appendReportRows(inactiveTbody, inactiveStudents, records, true);
+            inactiveSection.classList.toggle('hidden', inactiveRowCount === 0);
+        }
+
+        // Search History Logic
+        function searchHistory() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('searchResults');
+            resultsContainer.innerHTML = '';
+            const records = getSavedAttendanceRecords();
+            const savedEntries = records.flatMap(record =>
+                studentsByClass[record.kelas]
+                    .filter(student =>
+                        record.attendance[student.id] &&
+                        isStudentActiveOnDate(student.id, record.date)
+                    )
+                    .map(student => ({
+                        student,
+                        kelas: record.kelas,
+                        date: record.date,
+                        status: record.attendance[student.id]
+                    }))
+            ).filter(entry =>
+                `${entry.student.name} ${entry.kelas} ${entry.date} ${entry.status}`.toLowerCase().includes(query)
+            );
+
+            if (savedEntries.length === 0) {
+                resultsContainer.innerHTML = `<div class="p-4 text-center text-slate-400 font-medium">Tidak ada data ditemukan.</div>`;
+                return;
+            }
+
+            const statusStyles = {
+                hadir: 'history-status-hadir',
+                sakit: 'history-status-sakit',
+                izin: 'history-status-izin',
+                alpa: 'history-status-alpa'
+            };
+            const statusLabels = { hadir: 'Hadir', sakit: 'Sakit', izin: 'Izin', alpa: 'Alpa' };
+
+            savedEntries.forEach(entry => {
+                const card = document.createElement('div');
+                card.className = "p-4 border border-slate-200 rounded-xl bg-slate-50 flex justify-between items-center";
+                card.innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-slate-800">${escapeHtml(entry.student.name)}</h4>
+                        <p class="text-xs text-slate-500">Kelas ${getClassLabel(entry.kelas)} • ${formatDisplayDate(entry.date)}</p>
+                    </div>
+                    <span class="${statusStyles[entry.status]} text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
+                        ${statusLabels[entry.status]}
+                    </span>
+                `;
+                resultsContainer.appendChild(card);
+            });
+        }
+
+        // Toast Helper
+        function showToast(msg, duration = 2500) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, duration);
+        }
+    </script>
+</body>
+</html>
